@@ -1,284 +1,292 @@
 /* ============================================================
-   NAVBAR — IMA PARIPPALLY + HOSPEX IN PARTNERSHIP
-   Mobile-first: designed at 320px, scales up elegantly
+   NAVBAR — IMA PARIPPALLY INSTITUTIONAL
    ============================================================ */
 
 .navbar {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background: rgba(247, 245, 239, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
   z-index: 1000;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple), box-shadow 0.4s;
-  /* Always show subtle background so branding is readable */
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-}
-.navbar-scrolled {
-  border-bottom: 1px solid var(--gray-light);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  transition:
+    border-color var(--duration-mid) var(--ease-out),
+    box-shadow var(--duration-mid) var(--ease-out),
+    background var(--duration-mid) var(--ease-out);
 }
 
-.nav-inner {
-  max-width: 1080px;
+.navbar--scrolled {
+  border-bottom-color: var(--gray-light);
+  box-shadow: 0 2px 16px rgba(18, 60, 53, 0.08);
+  background: rgba(247, 245, 239, 0.98);
+}
+
+.navbar__inner {
+  max-width: 1200px;
   margin: 0 auto;
-  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 0;
-  overflow: hidden; /* prevent inner content from expanding navbar wider than viewport */
+  gap: var(--space-lg);
+  padding: 0 var(--space-lg);
 }
 
-/* ── IMA Logo + Name ── */
-.nav-logo {
+/* ── Brand ─────────────────────────────────────────────────── */
+.navbar__brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 11px;
   text-decoration: none;
-  flex: 1 1 0;        /* can shrink when space is tight */
-  min-width: 0;
-  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.nav-logo-img {
-  width: auto;
-  height: 32px;
+.navbar__logo {
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 2px;
 }
 
-.nav-logo-text {
+.navbar__brand-text {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-}
-
-.nav-logo-name {
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--black-1);
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── HOSPEX Partnership Block ── */
-.nav-partnership {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-left: 1px solid rgba(0,0,0,0.08);
-  margin-left: 10px;
-  flex-shrink: 0;
-}
-
-.nav-partner-label {
-  font-family: var(--font-text);
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #92400e;
-  white-space: nowrap;
   line-height: 1.2;
 }
 
-.nav-hospex-logo {
-  height: 22px;
-  width: auto;
-  object-fit: contain;
+.navbar__brand-name {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  letter-spacing: -0.01em;
+}
+
+.navbar__brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--gray-mid);
+  letter-spacing: 0.03em;
+}
+
+/* ── Desktop Navigation ──────────────────────────────────────── */
+.navbar__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.navbar__link {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+  padding: 6px 10px;
+  border-radius: var(--r-xs);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: var(--green-mid);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.navbar__link:hover {
+  color: var(--green-deep);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  transform: scaleX(1);
+}
+
+.navbar__link--active {
+  color: var(--green-deep);
+}
+
+/* ── Actions ─────────────────────────────────────────────────── */
+.navbar__actions {
   flex-shrink: 0;
 }
 
-/* ── Desktop nav links (center) ── */
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 4px;
-  flex: 1;
+.navbar__cta {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* ── Hamburger ───────────────────────────────────────────────── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
   justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  background: transparent;
+  border: 1px solid var(--gray-light);
+  cursor: pointer;
+  transition: background var(--duration-fast);
+  flex-shrink: 0;
 }
-.nav-link {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--gray-dark);
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 980px;
-  transition: color 0.2s, background 0.2s;
-  white-space: nowrap;
-}
-.nav-link:hover {
-  color: var(--black-1);
+
+.navbar__hamburger:hover {
   background: var(--gray-bg);
 }
 
-/* ── Desktop CTA ── */
-.nav-cta {
-  flex-shrink: 0;
-  margin-left: 12px;
-}
-
-/* ── Hamburger ── */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none; border: none;
-  cursor: pointer;
-  padding: 10px 6px 10px 10px;
-  margin-left: 6px;
-  flex-shrink: 0;
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-}
-.hamburger span {
+.navbar__hamburger-bar {
   display: block;
-  width: 22px; height: 2px;
-  background: var(--black-1);
+  width: 100%;
+  height: 2px;
+  background: var(--green-deep);
   border-radius: 2px;
-  transition: all 0.3s var(--ease-apple);
-  transform-origin: center;
+  transition: transform var(--duration-mid) var(--ease-out), opacity var(--duration-fast);
 }
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ── Mobile overlay menu ── */
-.mobile-menu {
+.navbar__hamburger--open .navbar__hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger--open .navbar__hamburger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar__hamburger--open .navbar__hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile Drawer ───────────────────────────────────────────── */
+.navbar__drawer {
   position: fixed;
-  inset: 0;
-  background: rgba(255,255,255,0.98);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  top: var(--nav-h);
+  right: 0;
+  bottom: 0;
+  width: min(340px, 90vw);
+  background: var(--white);
+  transform: translateX(100%);
+  transition: transform var(--duration-mid) var(--ease-out);
+  overflow-y: auto;
   z-index: 999;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 80px 24px 40px;
-  gap: 12px;
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: -4px 0 24px rgba(18, 60, 53, 0.15);
+  border-left: 1px solid var(--gray-light);
+}
+
+.navbar__drawer--open {
+  transform: translateX(0);
+}
+
+.navbar__drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--space-xl);
+}
+
+.navbar__drawer-list li {
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease-apple);
-  overflow-y: auto;
+  animation: none;
 }
-.mobile-menu.open {
+
+.navbar__drawer--open .navbar__drawer-list li {
   opacity: 1;
-  pointer-events: all;
+  animation: slideRight 0.4s var(--ease-out) both;
 }
-.mobile-nav-link {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 6vw, 1.8rem);
+
+.navbar__drawer-link {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--black-1);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+  padding: 13px 16px;
+  border-radius: var(--r-sm);
   text-decoration: none;
-  padding: 14px 0;
-  letter-spacing: -0.02em;
-  transition: color 0.2s;
-  width: 100%;
-  text-align: center;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
 }
-.mobile-nav-link:hover { color: var(--emerald); }
-.mobile-close {
-  position: absolute;
-  top: 16px; right: 24px;
-  background: none; border: none;
-  color: var(--black-1);
-  font-size: 2rem;
-  cursor: pointer;
-  padding: 12px;
-  min-width: 44px;
-  min-height: 44px;
+
+.navbar__drawer-link:hover,
+.navbar__drawer-link--active {
+  background: var(--green-bg);
+  color: var(--green-deep);
+}
+
+.navbar__drawer-cta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.navbar__drawer-phone {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green-mid);
+  text-decoration: none;
+  padding: 12px;
+  border: 1px solid var(--green-bg);
+  border-radius: var(--r-sm);
+  transition: background var(--duration-fast);
 }
 
-/* ============================================================
-   DESKTOP (> 768px)
-   ============================================================ */
-@media (min-width: 769px) {
-  .navbar { padding: 0 24px; }
-  .nav-logo-img { height: 38px; }
-  .nav-logo-name { font-size: 1rem; }
-  .nav-hospex-logo { height: 28px; }
-  .nav-partner-label { font-size: 0.6rem; }
-  .nav-partnership { margin-left: 16px; padding: 4px 14px; gap: 8px; }
-  /* Desktop: show nav links + CTA */
-  .hamburger { display: none !important; }
-  /* Hide mobile partnership duplicate */
-  .mobile-partnership { display: none; }
+.navbar__drawer-phone:hover {
+  background: var(--green-bg);
 }
 
-/* ============================================================
-   MOBILE (≤ 768px) — PRIMARY TARGET
-   ============================================================ */
-@media (max-width: 768px) {
-  .navbar { padding: 0 12px; height: 60px; }
-  .nav-inner { gap: 0; }
-
-  /* IMA brand — compact */
-  .nav-logo { gap: 7px; }
-  .nav-logo-img { height: 28px; }
-  .nav-logo-name { font-size: 0.75rem; letter-spacing: 0.01em; }
-
-  /* Hide desktop nav links + CTA */
-  .nav-links { display: none; }
-  .nav-cta { display: none; }
-  /* Hide desktop partnership */
-  .desktop-partnership { display: none; }
-
-  /* Mobile partnership — shown */
-  .mobile-partnership {
-    display: flex;
-    flex: 0 0 auto;   /* never shrink below its content */
-    margin-left: 6px;
-    border-left: 1px solid rgba(0,0,0,0.08);
-    padding: 3px 8px;
-    gap: 4px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-  }
-  .mobile-partnership .nav-partner-label {
-    font-size: 0.5rem;
-    letter-spacing: 0.09em;
-    white-space: nowrap;
-  }
-  .mobile-partnership .nav-hospex-logo { height: 28px; }
-
-  /* Hamburger — always visible on mobile, fixed size */
-  .hamburger {
-    display: flex;
-    flex: 0 0 44px;
-    margin-left: 4px;
-  }
+/* ── Overlay ─────────────────────────────────────────────────── */
+.navbar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 60, 53, 0.3);
+  backdrop-filter: blur(2px);
+  z-index: 998;
+  animation: fadeIn 0.2s ease both;
 }
 
-/* ============================================================
-   VERY SMALL MOBILE (≤ 360px) — 320px critical
-   ============================================================ */
-@media (max-width: 360px) {
-  .navbar { padding: 0 8px; }
-  .nav-logo { gap: 6px; }
-  .nav-logo-img { height: 24px; }
-  .nav-logo-name { font-size: 0.62rem; letter-spacing: 0; }
-  .mobile-partnership { padding: 3px 6px; gap: 2px; margin-left: 4px; }
-  .mobile-partnership .nav-hospex-logo { height: 23px; }
-  .mobile-partnership .nav-partner-label { font-size: 0.44rem; }
-  .hamburger { flex: 0 0 40px; margin-left: 2px; }
-  .hamburger span { width: 20px; }
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .navbar__nav { display: none; }
+  .navbar__actions { display: none; }
+  .navbar__hamburger { display: flex; }
+  .navbar__inner { justify-content: space-between; }
+}
+
+@media (max-width: 480px) {
+  .navbar__brand-sub { display: none; }
+  .navbar__logo { width: 38px; height: 38px; }
 }

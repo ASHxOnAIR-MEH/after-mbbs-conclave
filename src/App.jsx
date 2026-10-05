@@ -1,91 +1,43 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import WhyAttend from './components/WhyAttend';
-import Community from './components/Community';
-import Hospex from './components/Hospex';
-import Sponsors from './components/Sponsors';
-import Pillars from './components/Pillars';
-import Speakers from './components/Speakers';
-import Agenda from './components/Agenda';
-import Pricing from './components/Pricing';
-import FAQ from './components/FAQ';
-import MeetTheTeam from './components/MeetTheTeam';
-import RegistrationCTA from './components/RegistrationCTA';
-import Testimonials from './components/Testimonials';
-import RegistrationPage from './components/RegistrationPage';
 import Footer from './components/Footer';
-import FloatingBackground from './components/FloatingBackground';
-import LegalPage from './components/LegalPage';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import LeadershipPage from './pages/LeadershipPage';
+import ProgramsPage from './pages/ProgramsPage';
+import ProgramDetailPage from './pages/ProgramDetailPage';
+import MembershipPage from './pages/MembershipPage';
+import SchemesPage from './pages/SchemesPage';
+import NewsPage from './pages/NewsPage';
+import ResourcesPage from './pages/ResourcesPage';
+import ContactPage from './pages/ContactPage';
+import './index.css';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-
-  // Sync hash with current page
-  useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash;
-      if (hash === '#register' || hash === '#/register') {
-        setCurrentPage('register');
-      } else if (hash === '#privacy-policy') {
-        setCurrentPage('privacy-policy');
-      } else if (hash === '#terms') {
-        setCurrentPage('terms');
-      } else if (hash === '#refund-policy') {
-        setCurrentPage('refund-policy');
-      } else if (hash === '#disclaimer') {
-        setCurrentPage('disclaimer');
-      }
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
-
-  // Scroll to top whenever page changes
-  const handleSetPage = (page) => {
-    setCurrentPage(page);
-    if (page === 'register') {
-      window.location.hash = '#register';
-    } else if (page === 'home') {
-      if (window.location.hash === '#register' || window.location.hash === '#/register') {
-        history.pushState(null, '', window.location.pathname);
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <>
-      <FloatingBackground />
-      <Navbar setCurrentPage={handleSetPage} />
-
-      {currentPage === 'home' ? (
-        <>
-          {/* ── Main Page Flow ── */}
-          <Hero setCurrentPage={handleSetPage} />
-          <WhyAttend />
-          <Community />
-          <Hospex />
-          <Sponsors />
-          <Pillars />
-          <Speakers />
-          <Agenda />
-          <Pricing setCurrentPage={handleSetPage} />
-          <FAQ />
-          {/* ── Added sections ── */}
-          <MeetTheTeam />
-          <RegistrationCTA />
-          <Testimonials />
-        </>
-      ) : currentPage === 'register' ? (
-        <RegistrationPage setCurrentPage={handleSetPage} />
-      ) : (
-        <LegalPage page={currentPage} />
-      )}
-
-      <Footer setCurrentPage={handleSetPage} />
-    </>
+    <Router>
+      <div className="page-wrapper">
+        <Navbar />
+        <div className="page-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/leadership" element={<LeadershipPage />} />
+            <Route path="/programs" element={<ProgramsPage />} />
+            <Route path="/programs/:slug" element={<ProgramDetailPage />} />
+            <Route path="/membership" element={<MembershipPage />} />
+            <Route path="/schemes" element={<SchemesPage />} />
+            <Route path="/news" element={<NewsPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            {/* 404 — redirect to home */}
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

@@ -1,0 +1,499 @@
+/* ============================================================
+   HOME PAGE — IMA PARIPPALLY
+   ============================================================ */
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.home-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--green-deep);
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 48px) var(--space-lg) 80px;
+}
+
+.home-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(10, 32, 28, 0.94) 0%,
+      rgba(10, 32, 28, 0.86) 38%,
+      rgba(10, 32, 28, 0.58) 62%,
+      rgba(10, 32, 28, 0.28) 82%,
+      rgba(10, 32, 28, 0.12) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(10, 32, 28, 0.72) 0%,
+      transparent 18%,
+      transparent 72%,
+      rgba(10, 32, 28, 0.90) 100%
+    ),
+    url('/images/ima-parippally-hero.jpg');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+.home-hero__pattern {
+  display: none;
+}
+
+.home-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.home-hero__content {
+  max-width: 760px;
+}
+
+.home-hero__badge {
+  margin-bottom: var(--space-lg);
+}
+
+.home-hero__org {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: var(--space-xl);
+}
+
+.home-hero__logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.home-hero__org-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero__ima {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.home-hero__branch {
+  font-size: 0.82rem;
+  color: rgba(247, 245, 239, 0.65);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.home-hero__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-lg);
+}
+
+.home-hero__sub {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(247, 245, 239, 0.78);
+  line-height: 1.75;
+  max-width: 600px;
+  margin-bottom: var(--space-xl);
+}
+
+.home-hero__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.home-hero__scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.home-hero__scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(247, 245, 239, 0.5), transparent);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.5; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ── Pillars ─────────────────────────────────────────────── */
+.pillars-grid {
+  margin-top: var(--space-xl);
+}
+
+.pillar-card {
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  transition:
+    transform var(--duration-mid) var(--ease-out),
+    box-shadow var(--duration-mid) var(--ease-out);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-card__icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.pillar-card__title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: var(--space-sm);
+}
+
+.pillar-card__desc {
+  font-size: 0.9rem;
+  color: var(--gray-dark);
+  line-height: 1.65;
+}
+
+/* ── Featured Program ────────────────────────────────────── */
+.featured-program-section {
+  background: var(--green-deep);
+}
+
+.featured-program-inner {
+  padding: var(--space-xl) 0;
+}
+
+.featured-program__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.featured-program__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.featured-program__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--ivory);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+}
+
+.featured-program__subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.02em;
+}
+
+.featured-program__desc {
+  font-size: 0.95rem;
+  color: rgba(247, 245, 239, 0.78);
+  line-height: 1.75;
+  margin-bottom: var(--space-xl);
+}
+
+.featured-program__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-xl);
+}
+
+.theme-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(247, 245, 239, 0.7);
+  border: 1px solid rgba(247, 245, 239, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(247, 245, 239, 0.05);
+  white-space: nowrap;
+}
+
+.featured-program__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.featured-program__image-wrap {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  background: var(--charcoal-mid);
+}
+
+.featured-program__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.featured-program__image-wrap:hover .featured-program__image {
+  transform: scale(1.03);
+}
+
+/* ── Why Join ─────────────────────────────────────────────── */
+.why-join-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.why-join__text {
+  max-width: 560px;
+}
+
+.why-join__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.why-join__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.92rem;
+  color: var(--gray-dark);
+  line-height: 1.5;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-bg);
+}
+
+.why-join__check {
+  color: var(--green-mid);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.why-join__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-join__badge-stack {
+  width: 100%;
+  max-width: 360px;
+}
+
+.association-badge {
+  background: var(--white);
+  border: 2px solid var(--green-deep);
+  border-radius: var(--r-xl);
+  padding: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--space-md);
+}
+
+.association-badge__logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.association-badge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.association-badge__text strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+.association-badge__text span {
+  font-size: 0.78rem;
+  color: var(--gray-mid);
+}
+
+.why-join__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.highlight-item {
+  background: var(--green-bg);
+  border-radius: var(--r-sm);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--green-deep);
+}
+
+.highlight-item__icon {
+  font-size: 1.1rem;
+}
+
+/* ── Contact Strip ────────────────────────────────────────── */
+.contact-strip {
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--green-bg);
+}
+
+.contact-strip__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.contact-strip__text h2 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+}
+
+.contact-strip__text p {
+  font-size: 0.9rem;
+  color: var(--gray-dark);
+}
+
+.contact-strip__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .featured-program__content {
+    grid-template-columns: 1fr;
+  }
+
+  .why-join-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: calc(var(--nav-h) + 32px) var(--space-md) 60px;
+    min-height: auto;
+    padding-bottom: 80px;
+  }
+
+  .home-hero__bg {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(10, 32, 28, 0.90) 0%,
+        rgba(10, 32, 28, 0.84) 45%,
+        rgba(10, 32, 28, 0.94) 100%
+      ),
+      url('/images/ima-parippally-hero.jpg');
+    background-position: 70% center;
+  }
+
+  .home-hero__org {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .home-hero__actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .home-hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-strip__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-strip__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contact-strip__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero__logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .home-hero__heading {
+    font-size: clamp(1.9rem, 9vw, 2.4rem);
+  }
+
+  .featured-program__actions {
+    flex-direction: column;
+  }
+
+  .featured-program__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

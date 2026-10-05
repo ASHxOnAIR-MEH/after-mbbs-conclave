@@ -1,0 +1,166 @@
+/* ── Membership Page ─────────────────────────────────────── */
+
+.membership-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.benefit-card {
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--r-lg);
+  padding: var(--space-xl) var(--space-lg);
+  transition:
+    transform var(--duration-mid) var(--ease-out),
+    box-shadow var(--duration-mid) var(--ease-out),
+    border-color var(--duration-fast);
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-light);
+}
+
+.benefit-card__icon {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.benefit-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: var(--space-sm);
+}
+
+.benefit-card__desc {
+  font-size: 0.84rem;
+  color: var(--gray-dark);
+  line-height: 1.65;
+}
+
+/* Join IMA Block */
+.join-ima-block {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.join-ima-block__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* Membership Info Card */
+.membership-info-card {
+  background: rgba(247, 245, 239, 0.05);
+  border: 1px solid rgba(247, 245, 239, 0.15);
+  border-radius: var(--r-xl);
+  padding: var(--space-xl);
+}
+
+.membership-info-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.membership-info-card__header img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.membership-info-card__header strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ivory);
+}
+
+.membership-info-card__header span {
+  font-size: 0.78rem;
+  color: rgba(247, 245, 239, 0.6);
+}
+
+.membership-info-card__divider {
+  height: 1px;
+  background: rgba(247, 245, 239, 0.1);
+  margin: var(--space-md) 0;
+}
+
+.membership-info-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.membership-info-card p {
+  font-size: 0.875rem;
+  color: rgba(247, 245, 239, 0.7);
+  line-height: 1.65;
+  margin-bottom: var(--space-md);
+}
+
+.membership-info-card__phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-decoration: none;
+  padding: 14px 16px;
+  border: 1px solid rgba(201, 164, 92, 0.3);
+  border-radius: var(--r-md);
+  background: rgba(201, 164, 92, 0.08);
+  transition: background var(--duration-fast);
+}
+
+.membership-info-card__phone:hover {
+  background: rgba(201, 164, 92, 0.15);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .membership-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .join-ima-block {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-info-card {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .membership-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .join-ima-block__actions {
+    flex-direction: column;
+  }
+
+  .join-ima-block__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
