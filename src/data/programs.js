@@ -10,6 +10,34 @@
 
 const programs = [
   {
+    id: 'linkedin-for-doctors',
+    slug: 'linkedin-for-doctors',
+    lifecycle: 'upcoming', // 'ongoing' | 'upcoming' | 'past'
+    title: 'LinkedIn for Doctors',
+    subtitle: 'LinkedIn profile optimisation and job hunting for doctors and medical students',
+    shortDescription:
+      'Learn how to turn your clinical training and experience into a clear LinkedIn profile, find medical roles in Kerala and abroad, connect with colleagues and health-tech startups, and prepare targeted applications.',
+    description:
+      'Learn how to turn your clinical training and experience into a clear LinkedIn profile. Practise finding medical roles in Kerala and abroad, connecting with colleagues and health-tech startups, and tailoring an application to a role that fits your qualifications.',
+    category: 'Professional Development',
+    categorySlug: 'professional',
+    date: 'Starts 10 December 2026',
+    venue: 'Online Programme',
+    mode: '5 PDF modules • 5 recorded sessions • 1 live masterclass',
+    image: '/images/linkedin-for-doctors.jpg',
+    status: 'Upcoming',
+    featured: false,
+    externalUrl: 'https://forms.gle/dKouuXcN2HS5cJKTA',
+    externalCtaLabel: 'Book Now',
+    organizer: 'IMA Parippally',
+    themes: [
+      'Profile Optimisation',
+      'Medical Networking',
+      'Kerala & Global Medical Roles',
+      'Targeted Applications',
+    ],
+  },
+  {
     id: 'career-after-mbbs',
     slug: 'career-after-mbbs',
     lifecycle: 'past', // 'ongoing' | 'upcoming' | 'past'

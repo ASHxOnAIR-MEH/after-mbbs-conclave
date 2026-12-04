@@ -48,7 +48,7 @@ function ProgramCard({ program }) {
   return (
     <article className={`program-card card ${program.featured ? 'card--featured' : ''}`}>
       {program.image && (
-        <div className="program-card__image-wrap">
+        <Link to={`/programs/${program.slug}`} className="program-card__image-wrap" aria-label={`View ${program.title}`}>
           <img
             src={program.image}
             alt={`${program.title} — ${program.subtitle}`}
@@ -58,7 +58,7 @@ function ProgramCard({ program }) {
           <div className="program-card__featured-badge">
             <LifecycleBadge lifecycle={program.lifecycle} status={program.status} />
           </div>
-        </div>
+        </Link>
       )}
       <div className="program-card__body">
         <div className="program-card__meta">
@@ -70,7 +70,7 @@ function ProgramCard({ program }) {
         <p className="program-card__desc">{program.shortDescription}</p>
         <div className="program-card__actions">
           <Link to={`/programs/${program.slug}`} className="btn btn-primary">
-            View Program
+            View Programme
           </Link>
           {regPath && (
             <Link to={regPath} className="btn btn-secondary">
@@ -84,7 +84,7 @@ function ProgramCard({ program }) {
               rel="noopener noreferrer"
               className="btn btn-secondary"
             >
-              Visit Website
+              {program.externalCtaLabel || 'Visit Website'}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           )}

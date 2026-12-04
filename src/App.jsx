@@ -8,6 +8,7 @@ import LeadershipPage from './pages/LeadershipPage';
 import ProgramsPage from './pages/ProgramsPage';
 import ProgramDetailPage from './pages/ProgramDetailPage';
 import AfterMbbsConclavePage from './pages/AfterMbbsConclavePage';
+import LinkedInForDoctorsPage from './pages/LinkedInForDoctorsPage';
 import MembershipPage from './pages/MembershipPage';
 import SchemesPage from './pages/SchemesPage';
 import NewsPage from './pages/NewsPage';
@@ -30,6 +31,7 @@ function AppContent() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/leadership" element={<LeadershipPage />} />
           <Route path="/programs" element={<ProgramsPage />} />
+          <Route path="/programs/linkedin-for-doctors" element={<LinkedInForDoctorsPage />} />
           <Route path="/programs/career-after-mbbs" element={<AfterMbbsConclavePage />} />
           <Route path="/after-mbbs" element={<AfterMbbsConclavePage />} />
           <Route path="/programs/:slug" element={<ProgramDetailPage />} />

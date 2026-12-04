@@ -1,0 +1,724 @@
+/* ============================================================
+   LINKEDIN FOR DOCTORS — White & Blue Programme Design
+   ============================================================ */
+
+.lfd-page {
+  --lfd-blue: #0a66c2;
+  --lfd-blue-dark: #004182;
+  --lfd-blue-soft: #eef5fc;
+  --lfd-blue-tint: #f5f9fe;
+  --lfd-blue-border: #c8def4;
+  --lfd-ink: #0f172a;
+  --lfd-slate: #475569;
+  --lfd-muted: #64748b;
+  --lfd-white: #ffffff;
+
+  background: var(--lfd-white);
+  color: var(--lfd-ink);
+  font-family: var(--font-sans);
+}
+
+/* ── Breadcrumb ────────────────────────────────────────────── */
+.lfd-breadcrumb-bar {
+  background: var(--lfd-blue-tint);
+  border-bottom: 1px solid var(--lfd-blue-border);
+  padding: 12px 0;
+}
+
+.lfd-breadcrumb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lfd-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--lfd-slate);
+  flex-wrap: wrap;
+}
+
+.lfd-breadcrumb a {
+  color: var(--lfd-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lfd-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.lfd-breadcrumb [aria-current='page'] {
+  color: var(--lfd-ink);
+  font-weight: 700;
+}
+
+.lfd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--lfd-blue-dark);
+  text-decoration: none;
+}
+
+.lfd-back-link:hover {
+  color: var(--lfd-blue);
+}
+
+/* ── Hero Header ───────────────────────────────────────────── */
+.lfd-hero {
+  background: linear-gradient(180deg, var(--lfd-white) 0%, var(--lfd-blue-tint) 100%);
+  border-bottom: 1px solid var(--lfd-blue-border);
+  padding: 56px 0 64px;
+}
+
+.lfd-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.lfd-hero__badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.lfd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lfd-badge--org {
+  background: var(--lfd-blue-soft);
+  color: var(--lfd-blue-dark);
+  border: 1px solid var(--lfd-blue-border);
+}
+
+.lfd-badge--earlybird {
+  background: var(--lfd-blue);
+  color: var(--lfd-white);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.24);
+}
+
+.lfd-hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--lfd-blue-dark);
+  margin: 0 0 14px;
+}
+
+.lfd-hero__subtitle {
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  color: var(--lfd-slate);
+  line-height: 1.6;
+  margin: 0 0 26px;
+  max-width: 580px;
+}
+
+.lfd-hero__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+}
+
+.lfd-meta-card {
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.05);
+}
+
+.lfd-meta-card__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--lfd-blue);
+  margin-bottom: 5px;
+}
+
+.lfd-meta-card__value {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--lfd-ink);
+}
+
+.lfd-hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Prominent Blue Book Now CTA */
+.lfd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  border-radius: 12px;
+  background: var(--lfd-blue);
+  color: var(--lfd-white);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--lfd-blue);
+  box-shadow: 0 8px 22px rgba(10, 102, 194, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lfd-btn-primary:hover {
+  background: var(--lfd-blue-dark);
+  border-color: var(--lfd-blue-dark);
+  color: var(--lfd-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 65, 130, 0.32);
+}
+
+.lfd-btn-primary--lg {
+  min-height: 54px;
+  padding: 15px 38px;
+  font-size: 1.04rem;
+}
+
+.lfd-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--lfd-white);
+  color: var(--lfd-blue-dark);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--lfd-blue-border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lfd-btn-outline:hover {
+  background: var(--lfd-blue-soft);
+  border-color: var(--lfd-blue);
+  color: var(--lfd-blue-dark);
+}
+
+.lfd-hero__image-frame {
+  background: var(--lfd-white);
+  border: 1.5px solid var(--lfd-blue-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(10, 102, 194, 0.14);
+}
+
+.lfd-hero__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ── Shared Section Layout ─────────────────────────────────── */
+.lfd-section {
+  padding: 64px 0;
+}
+
+.lfd-section--white {
+  background: var(--lfd-white);
+}
+
+.lfd-section--tint {
+  background: var(--lfd-blue-tint);
+  border-top: 1px solid #dfecf8;
+  border-bottom: 1px solid #dfecf8;
+}
+
+.lfd-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.lfd-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lfd-blue);
+  margin-bottom: 8px;
+}
+
+.lfd-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--lfd-blue-dark);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+/* ── Programme Description ─────────────────────────────────── */
+.lfd-desc-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  border-left: 5px solid var(--lfd-blue);
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 28px rgba(10, 102, 194, 0.06);
+}
+
+.lfd-desc-text {
+  margin: 12px 0 0;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--lfd-ink);
+}
+
+/* ── What Participants Receive ─────────────────────────────── */
+.lfd-receive-summary {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  color: var(--lfd-blue-dark);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.lfd-deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.lfd-deliverable-card {
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(10, 102, 194, 0.05);
+}
+
+.lfd-deliverable-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--lfd-blue-soft);
+  color: var(--lfd-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.lfd-deliverable-card__stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lfd-deliverable-card__count {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--lfd-blue);
+  line-height: 1;
+}
+
+.lfd-deliverable-card__label {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--lfd-ink);
+}
+
+.lfd-deliverable-card__detail {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--lfd-slate);
+  line-height: 1.55;
+}
+
+/* ── The Five Modules ──────────────────────────────────────── */
+.lfd-modules-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lfd-module-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(10, 102, 194, 0.04);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lfd-module-item:hover {
+  border-color: var(--lfd-blue);
+  transform: translateY(-2px);
+}
+
+.lfd-module-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--lfd-blue);
+  color: var(--lfd-white);
+  font-size: 0.96rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lfd-module-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lfd-module-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lfd-blue);
+  margin-bottom: 2px;
+}
+
+.lfd-module-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--lfd-ink);
+}
+
+.lfd-module-check {
+  color: var(--lfd-blue);
+  flex-shrink: 0;
+}
+
+/* ── Registration Fees Table ───────────────────────────────── */
+.lfd-fees-notice {
+  margin: 8px auto 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--lfd-ink);
+  line-height: 1.6;
+}
+
+.lfd-ist-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lfd-white);
+  border: 1px solid var(--lfd-blue-border);
+  color: var(--lfd-blue-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lfd-fee-table-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--lfd-white);
+  border: 1.5px solid var(--lfd-blue-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(10, 102, 194, 0.08);
+}
+
+.lfd-fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.lfd-fee-th {
+  padding: 20px 22px;
+  background: #f8fbff;
+  border-bottom: 1.5px solid var(--lfd-blue-border);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--lfd-blue-dark);
+  vertical-align: middle;
+}
+
+.lfd-fee-th:not(.lfd-fee-th--cat) {
+  text-align: center;
+}
+
+.lfd-fee-th__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.lfd-fee-th.lfd-fee-col--active {
+  background: var(--lfd-blue);
+  color: var(--lfd-white);
+}
+
+.lfd-active-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--lfd-white);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lfd-fee-cat {
+  padding: 20px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--lfd-ink);
+  border-bottom: 1px solid #e6f0fa;
+}
+
+.lfd-fee-cell {
+  padding: 20px 22px;
+  text-align: center;
+  border-bottom: 1px solid #e6f0fa;
+}
+
+.lfd-fee-table tbody tr:last-child th,
+.lfd-fee-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lfd-fee-cell.lfd-fee-col--active {
+  background: var(--lfd-blue-soft);
+}
+
+.lfd-fee-cell.lfd-fee-col--active .lfd-fee-amount {
+  color: var(--lfd-blue-dark);
+  font-size: 1.32rem;
+  font-weight: 800;
+}
+
+.lfd-fee-cell.lfd-fee-col--muted .lfd-fee-amount {
+  color: var(--lfd-muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Mobile Stacked Fee Cards (hidden on desktop) */
+.lfd-fee-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.lfd-fee-mobile-card {
+  background: var(--lfd-white);
+  border: 1.5px solid var(--lfd-blue-border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(10, 102, 194, 0.06);
+}
+
+.lfd-fee-mobile-card__title {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--lfd-blue-dark);
+}
+
+.lfd-fee-mobile-card__tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lfd-fee-tier {
+  border: 1px solid #e2ecf6;
+  background: #f8fbff;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lfd-fee-tier--active {
+  border: 2px solid var(--lfd-blue);
+  background: var(--lfd-blue-soft);
+}
+
+.lfd-fee-tier__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--lfd-slate);
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lfd-fee-tier--active .lfd-fee-tier__label {
+  color: var(--lfd-blue-dark);
+}
+
+.lfd-tier-tag {
+  font-style: normal;
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lfd-blue);
+  color: var(--lfd-white);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.lfd-fee-tier__price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--lfd-muted);
+}
+
+.lfd-fee-tier--active .lfd-fee-tier__price {
+  color: var(--lfd-blue-dark);
+}
+
+/* ── Bottom Online Registration CTA ────────────────────────── */
+.lfd-bottom-cta {
+  max-width: 680px;
+  margin: 36px auto 0;
+  text-align: center;
+  background: var(--lfd-white);
+  border: 1.5px solid var(--lfd-blue-border);
+  border-radius: 18px;
+  padding: 32px 24px;
+  box-shadow: 0 10px 28px rgba(10, 102, 194, 0.08);
+}
+
+.lfd-bottom-cta__note {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lfd-ink);
+  line-height: 1.6;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .lfd-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .lfd-hero__visual {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .lfd-deliverables-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lfd-hero {
+    padding: 36px 0 44px;
+  }
+
+  .lfd-section {
+    padding: 44px 0;
+  }
+
+  .lfd-hero__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .lfd-hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lfd-hero__cta .lfd-btn-primary,
+  .lfd-hero__cta .lfd-btn-outline,
+  .lfd-bottom-cta .lfd-btn-primary {
+    width: 100%;
+  }
+
+  .lfd-desc-card {
+    padding: 24px 20px;
+  }
+
+  .lfd-module-item {
+    padding: 15px 16px;
+    gap: 14px;
+  }
+
+  .lfd-fee-table-wrap {
+    display: none;
+  }
+
+  .lfd-fee-mobile-list {
+    display: flex;
+  }
+}
