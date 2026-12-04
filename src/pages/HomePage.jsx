@@ -56,39 +56,35 @@ export default function HomePage() {
 
       {/* ── HERO ──────────────────────────────────────────── */}
       <section className="home-hero" aria-labelledby="hero-heading">
-        <div className="home-hero__bg" aria-hidden="true">
-          <div className="home-hero__pattern" />
-        </div>
+        <div className="home-hero__bg" aria-hidden="true" />
         <div className="container">
           <div className="home-hero__content">
-            <div className="home-hero__badge reveal">
-              <span className="badge badge--gold">Official Branch Website</span>
-            </div>
-
-            <div className="home-hero__org reveal reveal-delay-1">
+            <div className="home-hero__org reveal">
               <img
                 src={siteConfig.logo}
                 alt="IMA Parippally Official Logo"
                 className="home-hero__logo"
                 loading="eager"
-                width="80"
-                height="80"
+                width="64"
+                height="64"
               />
               <div className="home-hero__org-text">
-                <span className="home-hero__ima">Indian Medical Association</span>
-                <span className="home-hero__branch">Parippally Branch, Kerala</span>
+                <span className="home-hero__ima">IMA Parippally</span>
+                <span className="home-hero__branch">Indian Medical Association · Parippally Branch, Kerala</span>
+                <span className="home-hero__accent-line" aria-hidden="true" />
               </div>
             </div>
 
-            <h1 id="hero-heading" className="home-hero__heading reveal reveal-delay-2">
-              {siteConfig.tagline}
+            <h1 id="hero-heading" className="home-hero__heading reveal reveal-delay-1">
+              Empowering future<br />doctors in the new era.
             </h1>
 
-            <p className="home-hero__sub reveal reveal-delay-3">
-              {siteConfig.description}
+            <p className="home-hero__sub reveal reveal-delay-2">
+              Our programmes bridge the gap between medical education and practice,
+              helping future doctors navigate the new era of healthcare thoughtfully in their work.
             </p>
 
-            <div className="home-hero__actions reveal reveal-delay-4">
+            <div className="home-hero__actions reveal reveal-delay-3">
               <Link to="/membership" className="btn btn-primary btn-lg home-hero__btn-primary">
                 Join IMA
               </Link>
@@ -96,6 +92,15 @@ export default function HomePage() {
                 Explore Programs
               </Link>
             </div>
+          </div>
+
+          <div className="home-hero__mobile-visual">
+            <img
+              src="/images/ima-parippally-hero-doctors.jpg"
+              alt="Senior doctor mentoring medical students and young doctors"
+              className="home-hero__mobile-img"
+              loading="eager"
+            />
           </div>
         </div>
         <div className="home-hero__scroll-indicator" aria-hidden="true">
