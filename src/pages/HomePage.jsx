@@ -89,10 +89,10 @@ export default function HomePage() {
             </p>
 
             <div className="home-hero__actions reveal reveal-delay-4">
-              <Link to="/membership" className="btn btn-gold btn-lg">
+              <Link to="/membership" className="btn btn-primary btn-lg home-hero__btn-primary">
                 Join IMA
               </Link>
-              <Link to="/programs" className="btn btn-ghost btn-lg">
+              <Link to="/programs" className="btn btn-secondary btn-lg home-hero__btn-secondary">
                 Explore Programs
               </Link>
             </div>
@@ -158,13 +158,16 @@ export default function HomePage() {
 
       {/* ── FEATURED PROGRAM ──────────────────────────────── */}
       {featuredProgram && (
-        <section className="section section--green featured-program-section" aria-labelledby="featured-program-heading">
+        <section className="section featured-program-section" aria-labelledby="featured-program-heading">
           <div className="container">
             <div className="featured-program-inner">
               <div className="featured-program__meta reveal">
                 <span className="eyebrow eyebrow--light">Featured Program</span>
                 <span className="badge badge--gold" style={{ marginLeft: '12px' }}>
-                  {featuredProgram.status === 'featured' ? 'Flagship Initiative' : featuredProgram.status}
+                  Flagship Conclave
+                </span>
+                <span className="badge" style={{ marginLeft: '8px', background: '#ffffff', color: '#123c35', border: '1px solid #bce1d3', fontWeight: 700 }}>
+                  Past Program · {featuredProgram.status}
                 </span>
               </div>
               <div className="featured-program__content">
@@ -178,16 +181,23 @@ export default function HomePage() {
                   <p className="featured-program__desc reveal reveal-delay-3">
                     {featuredProgram.shortDescription}
                   </p>
+                  <div className="featured-program__meta-details reveal reveal-delay-3" style={{ display: 'flex', gap: '16px', margin: '14px 0', flexWrap: 'wrap', fontSize: '0.9rem', color: '#0d5242', fontWeight: 600 }}>
+                    <span>📅 {featuredProgram.date}</span>
+                    <span>📍 {featuredProgram.venue}</span>
+                  </div>
                   <div className="featured-program__themes reveal reveal-delay-4">
                     {featuredProgram.themes.slice(0, 6).map(theme => (
                       <span key={theme} className="theme-tag">{theme}</span>
                     ))}
                   </div>
                   <div className="featured-program__actions reveal reveal-delay-4">
-                    <Link to={`/programs/${featuredProgram.slug}`} className="btn btn-gold btn-lg">
-                      View Program
+                    <Link to={`/programs/${featuredProgram.slug}`} className="btn btn-primary btn-lg">
+                      Open Conclave Website
                     </Link>
-                    <Link to="/programs" className="btn btn-ghost">
+                    <Link to={featuredProgram.registrationPath || `/programs/${featuredProgram.slug}#register`} className="btn btn-secondary btn-lg">
+                      Registration Window
+                    </Link>
+                    <Link to="/programs" className="btn btn-secondary btn-lg">
                       All Programs
                     </Link>
                   </div>

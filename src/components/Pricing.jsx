@@ -1,7 +1,7 @@
 import React from 'react';
 import './Pricing.css';
 import Button from './Button';
-import { Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles, Archive, ArrowRight } from 'lucide-react';
 
 const CheckIcon = () => (
   <Check size={13} strokeWidth={3} />
@@ -34,20 +34,24 @@ export default function Pricing({ setCurrentPage }) {
 
         {/* ── Header ── */}
         <div className="pricing-intro">
-          <p className="eyebrow">Pricing</p>
+          <div className="pricing-status-pill archive">
+            <Archive size={12} strokeWidth={2.5} />
+            <span>PAST CONCLAVE · DELEGATE PASS TIERS</span>
+          </div>
+          <p className="eyebrow">Delegate Passes</p>
           <h2 className="display-xl">
             Choose Your <span className="text-emerald">Pass</span>
           </h2>
           <p className="sub">
-            Choose your pass and secure your seat today.{' '}
-            <strong>Early Bird pricing is available for a limited period.</strong>
+            Review the official Career After MBBS Conclave delegate pass tiers and open the{' '}
+            <strong>Registration Window</strong> (including Student Team referral verification).
           </p>
         </div>
 
         {/* ── Cards ── */}
         <div className="pricing-grid">
 
-          {/* ── Card 1: Student Pass ── */}
+          {/* ── Card 1: Viewer Pass ── */}
           <div className="price-card">
             <div className="plan-name">Viewer Pass</div>
 
@@ -67,7 +71,7 @@ export default function Pricing({ setCurrentPage }) {
               <span className="plan-currency-new">₹</span>
               <span className="plan-amount-new">249</span>
             </div>
-            <p className="plan-limited">Limited Time Offer</p>
+            <p className="plan-limited">Standard Conclave Pass</p>
 
             <div className="plan-divider" />
 
@@ -86,12 +90,12 @@ export default function Pricing({ setCurrentPage }) {
                 variant="secondary"
                 className="btn-lg"
               >
-                Register Now
+                Open Registration Window <ArrowRight size={15} />
               </Button>
             </div>
           </div>
 
-          {/* ── Card 2: Premium Pass ── */}
+          {/* ── Card 2: Interactive Pass ── */}
           <div className="price-card price-card-featured">
             <div className="popular-tag">
               <Sparkles size={11} />
@@ -115,7 +119,7 @@ export default function Pricing({ setCurrentPage }) {
               <span className="plan-currency-new">₹</span>
               <span className="plan-amount-new text-emerald">499</span>
             </div>
-            <p className="plan-limited">Limited Time Offer</p>
+            <p className="plan-limited">Enhanced Interactive Pass</p>
 
             <div className="plan-divider" />
 
@@ -134,7 +138,7 @@ export default function Pricing({ setCurrentPage }) {
                 variant="primary"
                 className="btn-lg"
               >
-                Register Now
+                Open Registration Window <ArrowRight size={15} />
               </Button>
             </div>
           </div>

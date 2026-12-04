@@ -1,0 +1,253 @@
+/* ============================================================
+   CONCLAVE FOOTER — AFTER MBBS CONCLAVE
+   ============================================================ */
+
+.conclave-footer {
+  background: #111827;
+  color: #d1d5db;
+  padding: 80px 24px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+.conclave-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.conclave-footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr 1.3fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+.conclave-footer-org {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #10b981;
+}
+
+.conclave-footer-org-sub {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.conclave-footer-edition {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin: 10px 0 8px;
+}
+
+.conclave-footer-tagline {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.conclave-footer-hospex {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.conclave-footer-hospex-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #d97706;
+  font-weight: 700;
+}
+
+.conclave-footer-hospex-logo {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+.conclave-footer-parent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #34d399;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.conclave-footer-parent-link:hover {
+  color: #6ee7b7;
+  transform: translateX(-3px);
+}
+
+.conclave-footer-col-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.conclave-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conclave-footer-link {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+
+.conclave-footer-link:hover {
+  color: #ffffff;
+}
+
+.conclave-footer-event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.86rem;
+  color: #9ca3af;
+}
+
+.conclave-footer-event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.conclave-footer-reg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.conclave-footer-reg-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.conclave-footer-hybrid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.conclave-footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conclave-footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+
+.conclave-footer-contact:hover {
+  color: #34d399;
+}
+
+.conclave-footer-support-note {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.conclave-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+}
+
+.conclave-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.conclave-footer-legal {
+  display: flex;
+  gap: 18px;
+}
+
+.conclave-footer-legal-link {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.conclave-footer-legal-link:hover {
+  color: #d1d5db;
+}
+
+@media (max-width: 900px) {
+  .conclave-footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .conclave-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .conclave-footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

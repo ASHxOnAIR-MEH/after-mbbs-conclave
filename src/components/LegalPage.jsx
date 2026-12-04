@@ -131,7 +131,7 @@ For refund-related requests, contact:
 Email: imaparippally@gmail.com
 Phone: +91 82819 80653`;
 
-export default function LegalPage({ page }) {
+export default function LegalPage({ page, setCurrentPage }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page]);
@@ -139,13 +139,13 @@ export default function LegalPage({ page }) {
   let title = '';
   let content = '';
 
-  if (page === 'privacy') {
+  if (page === 'privacy' || page === 'privacy-policy') {
     title = 'Privacy Policy';
     content = privacyContent;
   } else if (page === 'terms') {
     title = 'Terms & Conditions';
     content = termsContent;
-  } else if (page === 'refund') {
+  } else if (page === 'refund' || page === 'refund-policy') {
     title = 'Refund & Cancellation Policy';
     content = refundContent;
   }
@@ -177,6 +177,16 @@ export default function LegalPage({ page }) {
     <div className="legal-page">
       <div className="container">
         <div className="legal-card">
+          {setCurrentPage && (
+            <button
+              type="button"
+              className="reg-back-btn"
+              onClick={() => setCurrentPage('home')}
+              style={{ marginBottom: '20px' }}
+            >
+              ← Back to Conclave website
+            </button>
+          )}
           <h1 className="legal-title text-emerald">{title}</h1>
           <div className="legal-content">
             {renderContent(content)}

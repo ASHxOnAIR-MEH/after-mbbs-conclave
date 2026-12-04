@@ -5,7 +5,7 @@ import { buildPrefilledGoogleFormUrl, registrationForms } from '../registrationC
 import { 
   ArrowRight, Tag, Star, Eye, Zap, CheckCircle2, 
   AlertCircle, Lock, ShieldCheck, User, Phone, 
-  Mail, School, Calendar, MapPin, X 
+  Mail, School, Calendar, MapPin, X, Archive 
 } from 'lucide-react';
 
 /* ── Standard Passes Data ── */
@@ -346,15 +346,35 @@ export default function RegistrationPage({ setCurrentPage }) {
 
         {/* Back link */}
         <button className="reg-back-btn" onClick={() => setCurrentPage('home')}>
-          ← Back to website
+          ← Back to Conclave website
         </button>
+
+        {/* Archive Context Banner for Past Program Registration Window */}
+        <div className="reg-archive-card-banner">
+          <div className="reg-archive-card-banner__icon">
+            <Archive size={26} />
+          </div>
+          <div className="reg-archive-card-banner__body">
+            <div className="reg-archive-card-banner__tag">Past Program · Registration Window Archive</div>
+            <h2 className="reg-archive-card-banner__title">Career After MBBS 2026 — Registration Window</h2>
+            <p className="reg-archive-card-banner__text">
+              Official registration window from the <strong>Career After MBBS Conclave</strong> (24–26 September 2026 at Chakolas Pavilion Events Center, Kochi, Kerala in association with HOSPEX Healthcare Expo). Select a standard pass or verify a Student Team referral code below to open the participant form.
+            </p>
+            <div className="reg-archive-card-banner__contact">
+              <span>For delegate support or certificate inquiries:</span>
+              <a href="mailto:imaparippally@gmail.com">imaparippally@gmail.com</a>
+              <span>·</span>
+              <a href="tel:+918281980653">+91 82819 80653</a>
+            </div>
+          </div>
+        </div>
 
         {/* Header */}
         <div className="reg-page-header">
-          <p className="eyebrow">Conclave Passes</p>
+          <p className="eyebrow">Conclave Passes &amp; Registration</p>
           <h1 className="reg-page-title">Choose Your Registration Type</h1>
           <p className="reg-page-sub">
-            Join medical students and young doctors across India for Kerala’s premier hybrid medical career conclave.
+            Select Standard Registration or verify an official IMA Parippally Student Team referral code for 10% referral passes.
           </p>
         </div>
 
@@ -422,6 +442,7 @@ export default function RegistrationPage({ setCurrentPage }) {
                     <p className="reg-desc">{description}</p>
 
                     <button
+                      type="button"
                       className={`reg-cta-btn ${featured ? 'reg-cta-primary' : 'reg-cta-secondary'}`}
                       onClick={() => handleSelectPass(passKey)}
                     >
@@ -562,6 +583,7 @@ export default function RegistrationPage({ setCurrentPage }) {
                       <p className="reg-desc">{description}</p>
 
                       <button
+                        type="button"
                         className="reg-cta-btn reg-cta-gold"
                         onClick={() => validatedRep && handleSelectPass(passKey)}
                         disabled={!validatedRep}

@@ -859,3 +859,81 @@
   .reg-price { font-size: 1.85rem; }
   .reg-modal-title { font-size: 1.35rem; }
 }
+
+/* ── Archive Registration Window Banner ── */
+.reg-archive-card-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: linear-gradient(135deg, #f2faf6 0%, #ecfdf5 100%);
+  border: 1.5px solid #a7f3d0;
+  border-radius: 20px;
+  padding: 26px 30px;
+  margin: 20px 0 36px;
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.08);
+}
+
+.reg-archive-card-banner__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #d1fae5;
+  color: #047857;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reg-archive-card-banner__tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #047857;
+  background: #d1fae5;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.reg-archive-card-banner__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #064e3b;
+  margin: 0 0 10px;
+}
+
+.reg-archive-card-banner__text {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.reg-archive-card-banner__contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.reg-archive-card-banner__contact a {
+  color: #047857;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .reg-archive-card-banner {
+    flex-direction: column;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+}
+

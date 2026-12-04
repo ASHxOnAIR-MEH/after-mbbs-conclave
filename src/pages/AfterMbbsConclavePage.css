@@ -1,0 +1,164 @@
+/* ============================================================
+   AFTER MBBS CONCLAVE PAGE — MASTER WRAPPER & STYLES
+   ============================================================ */
+
+.conclave-wrapper {
+  min-height: 100vh;
+  position: relative;
+  background: #ffffff;
+  color: #1d1d1f;
+  overflow-x: clip;
+}
+
+/* ── Top Portal Bar (relative so sticky ConclaveNavbar never overlaps it) ── */
+.conclave-top-bar {
+  background: #0e3d32;
+  color: #f7f5ef;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  z-index: 1002;
+}
+
+.conclave-top-bar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.conclave-top-bar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #34d399;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.conclave-top-bar__back:hover {
+  color: #6ee7b7;
+}
+
+.conclave-top-bar__notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: #e5e7eb;
+}
+
+.conclave-top-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(201, 164, 92, 0.22);
+  color: #f3d999;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.conclave-top-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.conclave-top-bar__reg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #a7f3d0;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.conclave-top-bar__reg-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.conclave-top-bar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f7f5ef;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.conclave-top-bar__home:hover {
+  color: #ddb97a;
+}
+
+/* ── Content Flow ── */
+.conclave-main-flow {
+  position: relative;
+  z-index: 2;
+}
+
+.conclave-register-flow,
+.conclave-legal-flow {
+  position: relative;
+  z-index: 2;
+  min-height: 80vh;
+  padding-top: 20px;
+}
+
+/* Ensure sections in conclave show transparently over FloatingBackground */
+.conclave-wrapper .section {
+  position: relative;
+  background: transparent !important;
+}
+
+@media (max-width: 960px) {
+  .conclave-top-bar__text {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .conclave-top-bar__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+  }
+  .conclave-top-bar__notice {
+    display: none;
+  }
+  .conclave-top-bar__home {
+    display: none;
+  }
+  .conclave-top-bar__back {
+    font-size: 0.72rem;
+  }
+  .conclave-top-bar__reg-btn {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+}

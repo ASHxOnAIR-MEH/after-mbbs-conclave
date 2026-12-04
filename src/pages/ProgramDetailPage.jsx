@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import programs from '../data/programs';
 import usePageMeta from '../utils/usePageMeta';
+import AfterMbbsConclavePage from './AfterMbbsConclavePage';
 import './ProgramDetailPage.css';
 
 function useReveal() {
@@ -20,6 +21,11 @@ function useReveal() {
 
 export default function ProgramDetailPage() {
   const { slug } = useParams();
+
+  if (slug === 'career-after-mbbs') {
+    return <AfterMbbsConclavePage />;
+  }
+
   const ref = useReveal();
   const program = programs.find(p => p.slug === slug);
 

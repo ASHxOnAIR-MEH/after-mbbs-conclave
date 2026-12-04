@@ -3,13 +3,13 @@ import './Hero.css';
 import './Hospex.css';
 import Countdown from './Countdown';
 import Button from './Button';
-import { ArrowRight, MapPin, Wifi, Calendar } from 'lucide-react';
+import { ArrowRight, MapPin, Calendar, Archive } from 'lucide-react';
 
 const stats = [
   { value: '50,000+',      label: 'Expected Event Reach' },
-  { value: '3.5 Lakh+',   label: 'IMA Doctors · India' },
+  { value: '3.5 Lakh+',    label: 'IMA Doctors · India' },
   { value: '45,000–55,000', label: 'Active Doctors · Kerala' },
-  { value: '1-to-1',      label: 'Interactive Career Guidance' },
+  { value: '1-to-1',       label: 'Interactive Career Guidance' },
 ];
 
 export default function Hero({ setCurrentPage }) {
@@ -79,6 +79,12 @@ export default function Hero({ setCurrentPage }) {
         {/* ════════ LEFT COLUMN — TEXT ════════ */}
         <div className="hero-left">
 
+          {/* Past Program Archive Pill */}
+          <div className="hero-status-pill archive hero-animate-up" style={{ '--delay': '40ms' }}>
+            <Archive size={12} strokeWidth={2.5} />
+            <span>PAST PROGRAM ARCHIVE · CONCLAVE 2026</span>
+          </div>
+
           {/* Main title */}
           <h1 className="hero-title hero-animate-up" style={{ '--delay': '80ms' }}>
             CAREER AFTER<br />
@@ -97,11 +103,12 @@ export default function Hero({ setCurrentPage }) {
 
           {/* Description */}
           <p className="hero-desc hero-animate-up" style={{ '--delay': '220ms' }}>
-            Explore PG pathways, GCC careers, global opportunities, hospital administration,
-            healthcare entrepreneurship, research, innovation and diverse medical careers.
+            A three-day national medical career conclave covering clinical &amp; specialty careers,
+            PG pathways, GCC &amp; global opportunities, hospital administration, healthcare entrepreneurship,
+            research, innovation, and one-to-one career guidance.
           </p>
 
-          {/* Event info — NO card, pure typography */}
+          {/* Event info */}
           <div className="hero-event-strip hero-animate-up" style={{ '--delay': '260ms' }}>
             <div className="hero-event-main-row">
               <span className="hero-ev-item">
@@ -111,20 +118,27 @@ export default function Hero({ setCurrentPage }) {
               <span className="hero-ev-dot">·</span>
               <span className="hero-ev-item">
                 <MapPin size={13} strokeWidth={2.5} />
-                KOCHI, KERALA
+                CHAKOLAS PAVILION, KOCHI
               </span>
               <span className="hero-ev-dot">·</span>
               <span className="hero-ev-item hero-ev-hybrid">HYBRID EVENT</span>
             </div>
             <p className="hero-ev-sub">
-              Offline at Chakolas Pavilion Events Center&nbsp;·&nbsp;Live online via Zoom
+              Offline + Live Online via Zoom · Organized by IMA Parippally Branch in association with HOSPEX Healthcare Expo
             </p>
           </div>
 
           {/* CTAs */}
           <div className="hero-cta-row hero-animate-up" style={{ '--delay': '310ms' }}>
-            <Button variant="primary" className="btn-lg hero-btn-primary" onClick={() => setCurrentPage && setCurrentPage('register')}>
-              Register Now <ArrowRight size={16} />
+            <Button
+              variant="primary"
+              className="btn-lg hero-btn-primary"
+              onClick={() => setCurrentPage && setCurrentPage('register')}
+            >
+              Registration Window <ArrowRight size={16} />
+            </Button>
+            <Button href="#speakers" variant="secondary" className="btn-lg hero-btn-outline">
+              View Speakers <ArrowRight size={16} />
             </Button>
             <Button href="#agenda" variant="secondary" className="btn-lg hero-btn-outline">
               View Agenda <ArrowRight size={16} />
@@ -133,23 +147,23 @@ export default function Hero({ setCurrentPage }) {
 
         </div>
 
-        {/* ════════ RIGHT COLUMN — IMAGE + COUNTDOWN ════════ */}
+        {/* ════════ RIGHT COLUMN — IMAGE + ARCHIVE CARD ════════ */}
         <div className="hero-right hero-animate-img">
           {/* Gold accent line — desktop only */}
           <div className="hero-gold-line" aria-hidden="true" />
 
-          {/* Image */}
-          <div className="hero-img-wrap">
+          {/* Official uploaded portrait poster */}
+          <div className="hero-img-wrap hero-banner-poster-wrap">
             <img
-              src="/images/new-hero-doctors.png"
-              alt="Medical professionals at Career After MBBS Conclave"
-              className="hero-img"
+              src="/images/career-after-mbbs-poster.jpg"
+              alt="Career After MBBS – Exploring Hidden Treasures Official Conclave Poster"
+              className="hero-img hero-banner-poster"
             />
           </div>
 
-          {/* Countdown — floating card on desktop, inline card on mobile */}
-          <div className="hero-countdown-float" aria-label="Event countdown">
-            <div className="hero-cd-label">Event Starts In</div>
+          {/* Archive Status card */}
+          <div className="hero-countdown-float" aria-label="Conclave archive status">
+            <div className="hero-cd-label">Conclave Archive</div>
             <Countdown />
           </div>
         </div>

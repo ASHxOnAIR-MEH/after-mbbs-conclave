@@ -1,74 +1,81 @@
 // ============================================================
 // IMA PARIPPALLY — PROGRAMS DATA
 // Add new programs here. No UI changes needed.
+//
+// Supported `lifecycle` values:
+//   - 'ongoing'  : Currently active / running programs
+//   - 'upcoming' : Scheduled future programs
+//   - 'past'     : Completed programs & institutional archive
 // ============================================================
 
 const programs = [
   {
     id: 'career-after-mbbs',
     slug: 'career-after-mbbs',
+    lifecycle: 'past', // 'ongoing' | 'upcoming' | 'past'
     title: 'Career After MBBS',
     subtitle: 'Exploring Hidden Treasures',
     shortDescription:
-      'A comprehensive career exploration program for MBBS graduates covering diverse pathways and global opportunities beyond the conventional medical career route.',
-    description: `Career After MBBS – Exploring Hidden Treasures is a flagship program by IMA Parippally designed for MBBS graduates seeking to navigate the wide landscape of medical careers beyond conventional clinical practice.
+      'A three-day national medical career conclave for MBBS students, interns, house surgeons, PG aspirants, and young doctors covering clinical & specialty careers, global medical pathways, healthcare entrepreneurship, research, and one-to-one guidance.',
+    description: `Career After MBBS – Exploring Hidden Treasures is a flagship national medical career conclave organized by IMA Parippally Branch in association with HOSPEX Healthcare Expo at Chakolas Pavilion Events Center, Kochi, Kerala.
 
-The program explores alternative, emerging and global medical career pathways — equipping doctors with the knowledge, networks and confidence to make informed career decisions.`,
+Designed as a three-day career-focused platform for MBBS students, interns & house surgeons, PG aspirants, and young doctors & healthcare professionals, the conclave explores clinical and specialty careers, PG pathways, global medical careers, hospital administration, healthcare entrepreneurship, research & innovation, non-clinical opportunities, and one-to-one career guidance.`,
     category: 'Career & Professional Development',
     categorySlug: 'career',
-    date: '', // Update when confirmed
-    venue: '', // Update when confirmed
-    image: '/images/career-poster.png',
-    status: 'featured',
+    date: '24–26 September 2026',
+    venue: 'Chakolas Pavilion Events Center, Kochi, Kerala',
+    mode: 'Hybrid Event · Offline + Live Online via Zoom',
+    image: '/images/career-after-mbbs-poster.jpg',
+    bannerImage: '/images/career-after-mbbs-banner.png',
+    status: 'Completed',
     featured: true,
-    // The destination URL for the dedicated program website.
-    // Update this single field — it propagates everywhere automatically.
+    registrationPath: '/programs/career-after-mbbs#register',
+    // Dedicated internal route hosts the full interactive Career After MBBS Conclave archive
     externalUrl: '',
     themes: [
-      'Postgraduate Pathways',
-      'Research & Academia',
-      'Innovation & Entrepreneurship',
-      'Clinic / Hospital Setup',
-      'GCC Career Opportunities',
-      'United Kingdom Pathways',
-      'United States Pathways',
-      'Australia Pathways',
-      'Global Healthcare Opportunities',
-      'Civil Services',
-      'Healthcare Management',
-      'Alternative Medical Career Pathways',
+      'Clinical & Specialty Careers',
+      'PG Pathways',
+      'Global Medical Careers',
+      'Hospital Administration',
+      'Healthcare Entrepreneurship',
+      'Research & Innovation',
+      'Non-Clinical Career Opportunities',
+      'One-to-One Career Guidance',
+      'Clinic Setup & Ownership',
+      'GCC, UK PLAB & USA Pathways',
     ],
-    organizer: 'IMA Parippally',
+    organizer: 'IMA Parippally Branch in association with HOSPEX Healthcare Expo',
+    sponsor: 'DAMS α (Trivandrum | Ernakulam)',
     highlights: [
       {
-        icon: '🌍',
-        title: 'Global Pathways',
-        description: 'Explore career opportunities across GCC, UK, USA, Australia and beyond.',
+        icon: '🏥',
+        title: 'How to Set Up a Clinic',
+        description: 'Masterclass on private clinic setup, statutory licenses, capital planning, and sustainable practice.',
       },
       {
-        icon: '🎓',
-        title: 'Postgraduate Routes',
-        description: 'Navigate PG entrance, speciality selection and academic career pathways.',
+        icon: '🌆',
+        title: 'GCC Career Pathways',
+        description: 'Comprehensive licensing overview for UAE, Saudi Arabia, Qatar, Oman & Kuwait medical practice.',
+      },
+      {
+        icon: '🗽',
+        title: 'USA Opportunities & USMLE',
+        description: 'Match strategies, clinical electives, research fellowships, and residency navigation in the United States.',
+      },
+      {
+        icon: '🇬🇧',
+        title: 'UK PLAB & NHS Pathways',
+        description: 'Step-by-step guidance on PLAB / UKMLA, GMC registration, foundation training, and NHS career ladder.',
+      },
+      {
+        icon: '🌍',
+        title: 'Global Healthcare Opportunities',
+        description: 'Explore international medical careers across Australia, Singapore, Europe, and humanitarian missions.',
       },
       {
         icon: '💡',
         title: 'Innovation & Entrepreneurship',
-        description: 'Learn about medtech, health startups and entrepreneurship in medicine.',
-      },
-      {
-        icon: '🏥',
-        title: 'Healthcare Management',
-        description: 'Discover leadership, management and administration roles in healthcare.',
-      },
-      {
-        icon: '⚖️',
-        title: 'Civil Services',
-        description: 'Understand opportunities in civil services and government health systems.',
-      },
-      {
-        icon: '🔬',
-        title: 'Research & Academia',
-        description: 'Explore research careers, fellowships and academic medicine pathways.',
+        description: 'Doctor-led startups, MedTech ventures, health innovation, and medical business models.',
       },
     ],
   },

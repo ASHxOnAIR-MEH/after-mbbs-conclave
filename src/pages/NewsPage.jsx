@@ -55,6 +55,13 @@ function NewsCard({ item }) {
         </div>
         <h3 className="news-card__title">{item.title}</h3>
         <p className="news-card__summary">{item.summary}</p>
+        {item.link && (
+          <div style={{ marginTop: '16px' }}>
+            <Link to={item.link} className="btn btn-primary btn-sm">
+              Read More →
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   );

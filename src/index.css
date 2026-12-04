@@ -3,7 +3,7 @@
    Deep Medical Green × Warm Ivory × Muted Gold
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 /* ── CSS Custom Properties ─────────────────────────────────── */
 :root {
@@ -15,8 +15,20 @@
   --green-bg:     #EBF4F1;
   --green-dim:    rgba(18, 60, 53, 0.07);
 
-  --ivory:        #F7F5EF;
-  --ivory-dark:   #EDE9DE;
+  /* Conclave Emerald Accent */
+  --emerald:      #10b981;
+  --emerald-dark: #059669;
+  --emerald-deep: #047857;
+  --emerald-lt:   #34d399;
+  --emerald-bg:   #ecfdf5;
+  --emerald-dim:  rgba(16, 185, 129, 0.08);
+
+  --black:        #000000;
+  --black-1:      #111111;
+  --black-2:      #1d1d1f;
+
+  --ivory:        #F2F8F5;
+  --ivory-dark:   #E1EFE8;
 
   --white:        #FFFFFF;
   --charcoal:     #18201E;
@@ -34,8 +46,13 @@
   --red-light:    #E74C3C;
 
   /* Typography */
-  --font-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-  --font-sans:  'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif:   'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-text:    'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Transitions */
+  --ease-apple:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   /* Spacing Scale */
   --space-xs:  4px;
@@ -474,25 +491,35 @@ h1, h2, h3, h4, h5 {
 
 /* ── Page hero band (internal pages) ──────────────────────── */
 .page-hero {
-  background: var(--green-deep);
-  color: var(--ivory);
-  padding: var(--space-2xl) var(--space-lg);
+  background: linear-gradient(135deg, #f2faf6 0%, #e6f6ee 50%, #edf8f3 100%);
+  color: #0b3d32;
+  padding: calc(var(--nav-h) + 20px) var(--space-lg) var(--space-xl);
   text-align: center;
+  border-bottom: 1px solid #d2ebe0;
 }
 
-.page-hero .eyebrow { color: var(--gold-light); }
+.page-hero .eyebrow {
+  color: #0d5444;
+  background: #def4ec;
+  padding: 4px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid #b2e3d3;
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+}
 
 .page-hero h1 {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--white);
+  color: #09332a;
   margin: var(--space-sm) 0 var(--space-md);
+  font-weight: 700;
 }
 
 .page-hero p {
-  font-size: 1rem;
-  color: rgba(247, 245, 239, 0.8);
-  max-width: 560px;
+  font-size: 1.05rem;
+  color: #1e443b;
+  max-width: 620px;
   margin: 0 auto;
   line-height: 1.7;
 }
@@ -546,3 +573,34 @@ h1, h2, h3, h4, h5 {
   .section { padding: 48px var(--space-md); }
   .display-serif { font-size: clamp(1.9rem, 9vw, 2.4rem); }
 }
+
+/* ── Conclave Global Utilities & Keyframes ── */
+.text-emerald { color: var(--emerald-dark) !important; }
+.text-gold    { color: #d97706 !important; }
+.text-muted   { color: var(--gray-mid) !important; }
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--black-1);
+}
+
+.page-wrapper--conclave .page-content-conclave {
+  padding-top: 0 !important;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px);   }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes float-gentle-alt {
+  0%, 100% { transform: translateY(-4px); }
+  50%      { transform: translateY(4px);  }
+}
+
+.float-1 { animation: float-gentle 6s var(--ease-apple) infinite; }
+.float-2 { animation: float-gentle-alt 7s var(--ease-apple) infinite; }
+
