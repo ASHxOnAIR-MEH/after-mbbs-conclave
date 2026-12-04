@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import UpcomingAnnouncement from './components/UpcomingAnnouncement';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import LeadershipPage from './pages/LeadershipPage';
@@ -45,6 +46,7 @@ function AppContent() {
         </Routes>
       </div>
       {!isConclaveRoute && <Footer />}
+      {!isConclaveRoute && <UpcomingAnnouncement />}
     </div>
   );
 }

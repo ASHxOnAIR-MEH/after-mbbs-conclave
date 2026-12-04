@@ -309,10 +309,17 @@ export default function ProgramsPage() {
                 <div className="programs-empty-card__actions">
                   <button
                     type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => handleSelectTab('upcoming')}
+                  >
+                    View Upcoming Programs ({upcomingPrograms.length})
+                  </button>
+                  <button
+                    type="button"
                     className="btn btn-secondary btn-sm"
                     onClick={() => handleSelectTab('past')}
                   >
-                    View Past Programs ({pastPrograms.length})
+                    Past Programs ({pastPrograms.length})
                   </button>
                 </div>
               </div>

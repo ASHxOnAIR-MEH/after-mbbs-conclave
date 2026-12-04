@@ -23,17 +23,17 @@
     linear-gradient(
       90deg,
       #ffffff 0%,
-      #ffffff 34%,
-      rgba(255, 255, 255, 0.92) 45%,
-      rgba(255, 255, 255, 0.32) 60%,
-      transparent 76%
+      #ffffff 32%,
+      rgba(255, 255, 255, 0.9) 43%,
+      rgba(255, 255, 255, 0.24) 58%,
+      transparent 74%
     ),
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.35) 0%,
       transparent 12%,
       transparent 88%,
-      rgba(255, 255, 255, 0.7) 100%
+      rgba(255, 255, 255, 0.65) 100%
     ),
     url('/images/ima-parippally-hero-doctors.jpg');
   background-size: cover;
@@ -44,10 +44,11 @@
 .home-hero .container {
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 .home-hero__content {
-  max-width: 560px;
+  max-width: 540px;
 }
 
 .home-hero__org {
@@ -220,6 +221,142 @@
   font-size: 0.9rem;
   color: var(--gray-dark);
   line-height: 1.65;
+}
+
+/* ── Upcoming Programme Spotlight (White & Blue) ──────────── */
+.home-upcoming-section {
+  background: #f5f9fe;
+  border-top: 1px solid #dfecf8;
+  border-bottom: 1px solid #dfecf8;
+}
+
+.home-upcoming-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #c8def4;
+  border-radius: var(--r-2xl);
+  padding: var(--space-2xl);
+  box-shadow: 0 12px 32px rgba(10, 102, 194, 0.08);
+}
+
+.home-upcoming-card__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.home-upcoming-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-upcoming-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: #004182;
+  margin-bottom: 6px;
+  line-height: 1.15;
+}
+
+.home-upcoming-card__subtitle {
+  font-size: 1.02rem;
+  color: #0a66c2;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+.home-upcoming-card__desc {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.home-upcoming-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #004182;
+  margin-bottom: var(--space-xl);
+}
+
+.home-upcoming-card__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-upcoming-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 10px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(10, 102, 194, 0.24);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.home-upcoming-btn-primary:hover {
+  background: #004182;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.home-upcoming-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #004182;
+  border: 1.5px solid #0a66c2;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.home-upcoming-btn-secondary:hover {
+  background: #eef5fc;
+  color: #004182;
+  transform: translateY(-2px);
+}
+
+.home-upcoming-card__image-wrap {
+  display: block;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid #c8def4;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(10, 102, 194, 0.1);
+}
+
+.home-upcoming-card__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 /* ── Featured Program ────────────────────────────────────── */
@@ -469,6 +606,10 @@
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 1024px) {
+  .home-upcoming-card {
+    grid-template-columns: 1fr;
+  }
+
   .featured-program__content {
     grid-template-columns: 1fr;
   }

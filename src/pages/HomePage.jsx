@@ -42,6 +42,7 @@ function PillarCard({ icon, title, description, delay }) {
 
 export default function HomePage() {
   const pageRef = useReveal();
+  const upcomingProgram = programs.find(p => p.lifecycle === 'upcoming');
   const featuredProgram = programs.find(p => p.featured);
 
   usePageMeta({
@@ -160,6 +161,56 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── UPCOMING PROGRAMME SPOTLIGHT ──────────────────── */}
+      {upcomingProgram && (
+        <section className="section home-upcoming-section" aria-labelledby="upcoming-spotlight-heading">
+          <div className="container">
+            <div className="home-upcoming-card reveal">
+              <div className="home-upcoming-card__content">
+                <div className="home-upcoming-card__badges">
+                  <span className="home-upcoming-badge">Upcoming Programme</span>
+                  <span className="badge badge--green">{upcomingProgram.category}</span>
+                </div>
+                <h2 id="upcoming-spotlight-heading" className="home-upcoming-card__title">
+                  {upcomingProgram.title}
+                </h2>
+                <p className="home-upcoming-card__subtitle">{upcomingProgram.subtitle}</p>
+                <p className="home-upcoming-card__desc">{upcomingProgram.shortDescription}</p>
+                <div className="home-upcoming-card__meta">
+                  <span>📅 {upcomingProgram.date}</span>
+                  {upcomingProgram.mode && <span>• {upcomingProgram.mode}</span>}
+                </div>
+                <div className="home-upcoming-card__actions">
+                  <Link to={`/programs/${upcomingProgram.slug}`} className="home-upcoming-btn-primary">
+                    View Programme
+                  </Link>
+                  {upcomingProgram.externalUrl && (
+                    <a
+                      href={upcomingProgram.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="home-upcoming-btn-secondary"
+                    >
+                      {upcomingProgram.externalCtaLabel || 'Book Now'}
+                    </a>
+                  )}
+                </div>
+              </div>
+              {upcomingProgram.image && (
+                <Link to={`/programs/${upcomingProgram.slug}`} className="home-upcoming-card__image-wrap">
+                  <img
+                    src={upcomingProgram.image}
+                    alt={`${upcomingProgram.title} — ${upcomingProgram.subtitle}`}
+                    className="home-upcoming-card__image"
+                    loading="lazy"
+                  />
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── FEATURED PROGRAM ──────────────────────────────── */}
       {featuredProgram && (

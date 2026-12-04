@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Bell, ExternalLink } from 'lucide-react';
 import siteConfig from '../data/siteConfig';
+import programs from '../data/programs';
 import './Navbar.css';
 
 const navLinks = [
@@ -17,8 +19,12 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const bellRef = useRef(null);
+
+  const upcomingPrograms = programs.filter(p => p.lifecycle === 'upcoming');
 
   // Track scroll for header shadow
   useEffect(() => {
@@ -27,11 +33,31 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on route change
+  // Close menus on route change
   useEffect(() => {
     setMenuOpen(false);
+    setNotifOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
+
+  // Close notification dropdown on outside click or Escape
+  useEffect(() => {
+    if (!notifOpen) return;
+    const handleClickOutside = (e) => {
+      if (bellRef.current && !bellRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setNotifOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [notifOpen]);
 
   // Lock body scroll when menu open
   useEffect(() => {
@@ -39,7 +65,10 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const toggleMenu = useCallback(() => setMenuOpen(prev => !prev), []);
+  const toggleMenu = useCallback(() => {
+    setNotifOpen(false);
+    setMenuOpen(prev => !prev);
+  }, []);
 
   const isActive = (to) => {
     if (to === '/') return location.pathname === '/';
@@ -83,25 +112,123 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* CTA */}
-          <div className="navbar__actions">
-            <Link to="/membership" className="btn btn-primary btn-sm navbar__cta">
-              Join IMA
-            </Link>
-          </div>
+          {/* Right Controls: Notification Bell + CTA + Hamburger */}
+          <div className="navbar__right">
+            {/* Notification Bell */}
+            <div className="navbar__bell-wrap" ref={bellRef}>
+              <button
+                type="button"
+                className={`navbar__bell-btn ${notifOpen ? 'navbar__bell-btn--active' : ''}`}
+                onClick={() => setNotifOpen(prev => !prev)}
+                aria-label={
+                  upcomingPrograms.length > 0
+                    ? `Notifications: ${upcomingPrograms.length} upcoming programme announced`
+                    : 'Notifications'
+                }
+                aria-expanded={notifOpen}
+                aria-controls="navbar-notif-dropdown"
+              >
+                <Bell size={19} strokeWidth={2.2} aria-hidden="true" />
+                {upcomingPrograms.length > 0 && (
+                  <span className="navbar__bell-badge" aria-hidden="true">
+                    {upcomingPrograms.length}
+                  </span>
+                )}
+              </button>
 
-          {/* Hamburger */}
-          <button
-            className={`navbar__hamburger ${menuOpen ? 'navbar__hamburger--open' : ''}`}
-            onClick={toggleMenu}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            <span className="navbar__hamburger-bar" />
-            <span className="navbar__hamburger-bar" />
-            <span className="navbar__hamburger-bar" />
-          </button>
+              {notifOpen && (
+                <div
+                  id="navbar-notif-dropdown"
+                  className="navbar__bell-dropdown"
+                  role="region"
+                  aria-label="Programme notifications"
+                >
+                  <div className="navbar__bell-header">
+                    <span>Announcements</span>
+                    {upcomingPrograms.length > 0 && (
+                      <span className="navbar__bell-pill">
+                        {upcomingPrograms.length} New Upcoming
+                      </span>
+                    )}
+                  </div>
+
+                  {upcomingPrograms.length > 0 ? (
+                    <div className="navbar__bell-list">
+                      {upcomingPrograms.map(prog => (
+                        <div key={prog.id} className="navbar__bell-item">
+                          <div className="navbar__bell-item-kicker">
+                            New Upcoming Programme Announced
+                          </div>
+                          <Link
+                            to={`/programs/${prog.slug}`}
+                            className="navbar__bell-item-title"
+                            onClick={() => setNotifOpen(false)}
+                          >
+                            {prog.title}
+                          </Link>
+                          <p className="navbar__bell-item-meta">
+                            {prog.date} · {prog.venue}
+                          </p>
+                          <div className="navbar__bell-item-actions">
+                            <Link
+                              to={`/programs/${prog.slug}`}
+                              className="navbar__bell-link"
+                              onClick={() => setNotifOpen(false)}
+                            >
+                              View Programme
+                            </Link>
+                            {prog.externalUrl && (
+                              <a
+                                href={prog.externalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="navbar__bell-book"
+                              >
+                                {prog.externalCtaLabel || 'Book Now'}
+                                <ExternalLink size={12} strokeWidth={2.3} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="navbar__bell-empty">
+                      No new programme announcements right now.
+                    </p>
+                  )}
+
+                  <Link
+                    to="/programs?tab=upcoming"
+                    className="navbar__bell-footer"
+                    onClick={() => setNotifOpen(false)}
+                  >
+                    See All Upcoming Programmes →
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Desktop CTA */}
+            <div className="navbar__actions">
+              <Link to="/membership" className="btn btn-primary btn-sm navbar__cta">
+                Join IMA
+              </Link>
+            </div>
+
+            {/* Hamburger */}
+            <button
+              className={`navbar__hamburger ${menuOpen ? 'navbar__hamburger--open' : ''}`}
+              onClick={toggleMenu}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <span className="navbar__hamburger-bar" />
+              <span className="navbar__hamburger-bar" />
+              <span className="navbar__hamburger-bar" />
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}

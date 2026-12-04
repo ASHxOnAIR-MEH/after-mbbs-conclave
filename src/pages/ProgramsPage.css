@@ -107,6 +107,7 @@
 /* Lifecycle Section Head */
 .programs-lifecycle-section {
   scroll-margin-top: calc(var(--nav-h) + 72px);
+  padding: 52px var(--space-lg);
 }
 
 .programs-section-head {
