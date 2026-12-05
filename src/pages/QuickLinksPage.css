@@ -1,0 +1,82 @@
+/* ── Quick Links Page ────────────────────────────────────── */
+
+.quicklinks-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.quicklinks-group__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: var(--space-lg);
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--gray-light);
+}
+
+.quicklinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--space-lg);
+}
+
+.quicklink-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--r-lg);
+  padding: var(--space-lg);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast);
+}
+
+.quicklink-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-mid);
+}
+
+.quicklink-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.quicklink-card__head h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--charcoal);
+  line-height: 1.3;
+}
+
+.quicklink-card__icon {
+  color: var(--green-mid);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.quicklink-card p {
+  font-size: 0.86rem;
+  color: var(--gray-dark);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.quicklink-card__cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-mid);
+}
+
+@media (max-width: 600px) {
+  .quicklinks-grid {
+    grid-template-columns: 1fr;
+  }
+}

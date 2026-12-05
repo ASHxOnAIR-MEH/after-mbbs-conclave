@@ -8,12 +8,11 @@ import './Navbar.css';
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Leadership', to: '/leadership' },
-  { label: 'Programs', to: '/programs' },
-  { label: 'Membership', to: '/membership' },
   { label: 'Schemes', to: '/schemes' },
-  { label: 'News', to: '/news' },
-  { label: 'Resources', to: '/resources' },
+  { label: 'Programmes', to: '/programs' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Quick Links', to: '/quick-links' },
+  { label: 'Job Portal', to: '/job-portal' },
   { label: 'Contact', to: '/contact' },
 ];
 

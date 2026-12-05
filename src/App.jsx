@@ -12,6 +12,9 @@ import AfterMbbsConclavePage from './pages/AfterMbbsConclavePage';
 import LinkedInForDoctorsPage from './pages/LinkedInForDoctorsPage';
 import MembershipPage from './pages/MembershipPage';
 import SchemesPage from './pages/SchemesPage';
+import GalleryPage from './pages/GalleryPage';
+import QuickLinksPage from './pages/QuickLinksPage';
+import JobPortalPage from './pages/JobPortalPage';
 import NewsPage from './pages/NewsPage';
 import ResourcesPage from './pages/ResourcesPage';
 import ContactPage from './pages/ContactPage';
@@ -38,6 +41,9 @@ function AppContent() {
           <Route path="/programs/:slug" element={<ProgramDetailPage />} />
           <Route path="/membership" element={<MembershipPage />} />
           <Route path="/schemes" element={<SchemesPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/quick-links" element={<QuickLinksPage />} />
+          <Route path="/job-portal" element={<JobPortalPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/contact" element={<ContactPage />} />

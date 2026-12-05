@@ -1,7 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import siteConfig from '../data/siteConfig';
 import programs from '../data/programs';
+import schemes, { IMA_KERALA_SCHEMES_URL } from '../data/schemes';
+import SchemeModal from '../components/SchemeModal';
 import usePageMeta from '../utils/usePageMeta';
 import './HomePage.css';
 
@@ -42,6 +44,7 @@ function PillarCard({ icon, title, description, delay }) {
 
 export default function HomePage() {
   const pageRef = useReveal();
+  const [selectedScheme, setSelectedScheme] = useState(null);
   const upcomingProgram = programs.find(p => p.lifecycle === 'upcoming');
   const featuredProgram = programs.find(p => p.featured);
 
@@ -278,7 +281,7 @@ export default function HomePage() {
           <div className="why-join-inner">
             <div className="why-join__text">
               <span className="eyebrow">Membership</span>
-              <h2 id="why-join-heading" className="heading-xl reveal">Why Join IMA Parippally?</h2>
+              <h2 id="why-join-heading" className="heading-xl reveal">Join IMA Parippally</h2>
               <div className="divider reveal reveal-delay-1" />
               <p className="lead reveal reveal-delay-2" style={{ marginTop: '20px' }}>
                 Joining IMA Parippally connects you with a respected community of medical professionals. As a member, you gain access to professional support, academic programmes, welfare schemes and collective advocacy for the medical community.
@@ -309,10 +312,18 @@ export default function HomePage() {
                   Collective representation and professional advocacy
                 </li>
               </ul>
-              <div className="reveal reveal-delay-4" style={{ marginTop: '32px' }}>
+              <div className="reveal reveal-delay-4" style={{ marginTop: '32px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <Link to="/membership" className="btn btn-primary btn-lg">
-                  Join IMA Today
+                  Join IMA Parippally
                 </Link>
+                <a
+                  href={siteConfig.membershipUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-lg"
+                >
+                  Official IMA Registration ↗
+                </a>
               </div>
             </div>
             <div className="why-join__visual reveal reveal-delay-2">
@@ -349,18 +360,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── CONTACT STRIP ────────────────────────────────── */}
-      <section className="contact-strip section--green-bg">
+      {/* ── TALK TO US / CONTACT STRIP ────────────────────── */}
+      <section className="contact-strip section--green-bg" aria-labelledby="talk-to-us-heading">
         <div className="container">
           <div className="contact-strip__inner">
             <div className="contact-strip__text reveal">
-              <h2 className="contact-strip__heading">Get in Touch with IMA Parippally</h2>
-              <p>Reach us directly for membership enquiries, programme information or any official matters.</p>
+              <h2 id="talk-to-us-heading" className="contact-strip__heading">Talk to Us — IMA Parippally</h2>
+              <p>Reach us directly for membership enquiries, programme information, or send an anonymous WhatsApp message to 8281980653.</p>
             </div>
             <div className="contact-strip__actions reveal reveal-delay-1">
               <a href={siteConfig.phoneLink} className="btn btn-primary btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 18z"/></svg>
                 Call IMA Parippally
+              </a>
+              <a
+                href={siteConfig.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                Talk Anonymously (WhatsApp)
               </a>
               <Link to="/contact" className="btn btn-secondary">
                 Contact Us
@@ -369,6 +388,104 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── IMA KERALA STATE ──────────────────────────────── */}
+      <section className="section section--ivory home-kerala-section" aria-labelledby="kerala-state-heading">
+        <div className="container">
+          <div className="home-kerala-card">
+            <div className="home-kerala-card__body">
+              <span className="eyebrow">State Branch</span>
+              <h2 id="kerala-state-heading" className="heading-lg">IMA Kerala State Branch</h2>
+              <p className="home-kerala-card__desc">
+                IMA Parippally operates under the Indian Medical Association Kerala State Branch — representing over 35,000 doctors across Kerala with welfare schemes, professional protection, academic initiatives, employment support, and community health leadership.
+              </p>
+              <div className="home-kerala-card__actions">
+                <a
+                  href={siteConfig.keralaState.homeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-lg"
+                >
+                  Visit IMA Kerala State Branch ↗
+                </a>
+                <Link to="/quick-links" className="btn btn-secondary">
+                  Quick Links
+                </Link>
+                <Link to="/job-portal" className="btn btn-secondary">
+                  Job Portal
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SCHEMES OF IMA KERALA STATE ───────────────────── */}
+      <section className="section section--white home-schemes-section" aria-labelledby="home-schemes-heading">
+        <div className="container">
+          <div className="home-schemes-header">
+            <div>
+              <span className="eyebrow">Welfare &amp; Protection</span>
+              <h2 id="home-schemes-heading" className="heading-xl">Schemes of IMA Kerala State</h2>
+              <p className="lead home-schemes-header__desc">
+                Explore all {schemes.length} official IMA Kerala State schemes. Click any scheme to view its full details, eligibility, fees, and contact information, or click <strong>Learn More</strong> to visit the state portal.
+              </p>
+            </div>
+            <div className="home-schemes-header__actions">
+              <Link to="/schemes" className="btn btn-secondary">
+                Open Schemes Page
+              </Link>
+              <a
+                href={IMA_KERALA_SCHEMES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                All Schemes on IMA Kerala ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="home-schemes-grid">
+            {schemes.map((scheme) => (
+              <article key={scheme.id} className="home-scheme-card">
+                <div>
+                  <span className="home-scheme-card__badge">{scheme.category}</span>
+                  <h3 className="home-scheme-card__title">
+                    <button
+                      type="button"
+                      className="home-scheme-card__title-btn"
+                      onClick={() => setSelectedScheme(scheme)}
+                    >
+                      {scheme.title}
+                    </button>
+                  </h3>
+                  <p className="home-scheme-card__brief">{scheme.shortBrief}</p>
+                </div>
+                <div className="home-scheme-card__actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setSelectedScheme(scheme)}
+                  >
+                    View Details
+                  </button>
+                  <a
+                    href={scheme.externalLink || IMA_KERALA_SCHEMES_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    Learn More ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SchemeModal scheme={selectedScheme} onClose={() => setSelectedScheme(null)} />
 
     </main>
   );

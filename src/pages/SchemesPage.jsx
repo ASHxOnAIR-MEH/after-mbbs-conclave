@@ -1,184 +1,147 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import schemes from '../data/schemes';
+import SchemeModal from '../components/SchemeModal';
+import schemes, { IMA_KERALA_SCHEMES_URL } from '../data/schemes';
+import siteConfig from '../data/siteConfig';
 import usePageMeta from '../utils/usePageMeta';
 import './SchemesPage.css';
 
-function useReveal() {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
-    );
-    ref.current.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
-
-const schemeCategories = [
-  {
-    icon: '🛡️',
-    title: 'Professional Protection',
-    description: 'Legal and professional protection schemes for IMA members facing professional challenges.',
-  },
-  {
-    icon: '🏦',
-    title: 'Social Security',
-    description: 'Financial security and social welfare benefits for members and their families.',
-  },
-  {
-    icon: '🏥',
-    title: 'Health Scheme',
-    description: 'Health insurance and medical coverage programmes for IMA members.',
-  },
-  {
-    icon: '♿',
-    title: 'Disability Support',
-    description: 'Professional disability support and assistance schemes for members in need.',
-  },
-];
-
 export default function SchemesPage() {
-  const ref = useReveal();
-  const hasSchemes = schemes.length > 0;
-
   usePageMeta({
-    title: 'Official Schemes & Member Welfare | IMA Parippally',
+    title: 'IMA Kerala Schemes & Welfare Programmes | IMA Parippally',
     description:
-      'Information on official Indian Medical Association schemes, professional protection, social security, and member welfare services.',
+      'Explore all official IMA Kerala State schemes and welfare initiatives — Social Security, Professional Protection, Health, Family Welfare, and more.',
     canonicalPath: '/schemes',
   });
 
-  return (
-    <main id="main-content" ref={ref}>
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedScheme, setSelectedScheme] = useState(null);
 
-      {/* Page Hero */}
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(schemes.map((s) => s.category).filter(Boolean)));
+    return ['All', ...unique];
+  }, []);
+
+  const filteredSchemes = useMemo(() => {
+    if (activeCategory === 'All') return schemes;
+    return schemes.filter((s) => s.category === activeCategory);
+  }, [activeCategory]);
+
+  return (
+    <main id="main-content">
       <section className="page-hero" aria-label="Schemes page header">
         <div className="container">
-          <span className="eyebrow eyebrow--light">Member Services</span>
-          <h1>Schemes & Member Services</h1>
+          <span className="eyebrow eyebrow--light">IMA Kerala State Welfare</span>
+          <h1>IMA Kerala Schemes</h1>
           <p>
-            Official welfare and professional schemes available to members of the
-            Indian Medical Association.
+            Official welfare, social security, professional protection, and institutional schemes offered through IMA Kerala State.
           </p>
         </div>
       </section>
 
-      {/* Scheme Categories Overview */}
-      <section className="section section--ivory" aria-labelledby="scheme-categories-heading">
+      <section className="section section--white">
         <div className="container">
-          <header className="section-header section-header--center">
-            <span className="eyebrow">Official IMA Schemes</span>
-            <h2 id="scheme-categories-heading" className="heading-xl reveal">IMA Member Schemes</h2>
-            <p className="lead reveal reveal-delay-1">
-              As an IMA member, you are eligible for a range of welfare and professional
-              schemes. The following categories represent the types of official IMA schemes
-              available to members.
-            </p>
-            <div className="divider divider--center reveal reveal-delay-2" />
-          </header>
+          <div className="schemes-intro">
+            <div className="schemes-intro__text">
+              <span className="section-eyebrow">18 Verified State Schemes</span>
+              <h2 className="section-heading">All IMA Kerala State Schemes</h2>
+              <p className="schemes-intro__desc">
+                Select any scheme card below to read its full overview, eligibility, fee structure, benefits, contact details, and official documents, or click <strong>Learn More</strong> to visit the official IMA Kerala Schemes portal.
+              </p>
+            </div>
+            <a
+              href={IMA_KERALA_SCHEMES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              Visit IMA Kerala Schemes ↗
+            </a>
+          </div>
 
-          <div className="grid-4 scheme-categories-grid">
-            {schemeCategories.map((cat, i) => (
-              <div key={cat.title} className={`scheme-category-card reveal reveal-delay-${(i % 4) + 1}`}>
-                <div className="scheme-category-card__icon" aria-hidden="true">{cat.icon}</div>
-                <h3 className="scheme-category-card__title">{cat.title}</h3>
-                <p className="scheme-category-card__desc">{cat.description}</p>
-              </div>
+          <div className="schemes-filter" role="tablist" aria-label="Filter schemes by category">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat}
+                className={`schemes-filter__tab${activeCategory === cat ? ' is-active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+                {cat === 'All' && <span className="schemes-filter__count">{schemes.length}</span>}
+              </button>
+            ))}
+          </div>
+
+          <div className="schemes-grid">
+            {filteredSchemes.map((scheme) => (
+              <article key={scheme.id} className="scheme-card">
+                <div className="scheme-card__top">
+                  <span className="scheme-card__category">{scheme.category}</span>
+                  <h3 className="scheme-card__title">
+                    <button
+                      type="button"
+                      className="scheme-card__title-btn"
+                      onClick={() => setSelectedScheme(scheme)}
+                    >
+                      {scheme.title}
+                    </button>
+                  </h3>
+                  <p className="scheme-card__brief">{scheme.shortBrief}</p>
+                </div>
+
+                <div className="scheme-card__actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setSelectedScheme(scheme)}
+                  >
+                    View Details
+                  </button>
+                  <a
+                    href={scheme.externalLink || IMA_KERALA_SCHEMES_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    Learn More ↗
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Specific Schemes */}
-      <section className="section section--white" aria-labelledby="all-schemes-heading">
+      <section className="section section--ivory">
         <div className="container">
-          <header className="section-header section-header--center">
-            <span className="eyebrow">Scheme Details</span>
-            <h2 id="all-schemes-heading" className="heading-xl reveal">Official Scheme Information</h2>
-            <div className="divider divider--center reveal reveal-delay-1" />
-          </header>
-
-          {hasSchemes ? (
-            <div className="schemes-list reveal">
-              {schemes.map(scheme => (
-                <article key={scheme.id} className="scheme-detail-card">
-                  <div className="scheme-detail-card__header">
-                    <span className="badge badge--green">{scheme.category}</span>
-                    <h3 className="scheme-detail-card__title">{scheme.title}</h3>
-                  </div>
-                  <p className="scheme-detail-card__desc">{scheme.description}</p>
-                  {scheme.eligibility && (
-                    <div className="scheme-detail-card__section">
-                      <h4>Eligibility</h4>
-                      <p>{scheme.eligibility}</p>
-                    </div>
-                  )}
-                  {scheme.benefits && scheme.benefits.length > 0 && (
-                    <div className="scheme-detail-card__section">
-                      <h4>Benefits</h4>
-                      <ul className="scheme-benefits-list">
-                        {scheme.benefits.map(b => <li key={b}>{b}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                  {scheme.externalLink && (
-                    <a
-                      href={scheme.externalLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary btn-sm"
-                      style={{ marginTop: '16px' }}
-                    >
-                      Learn More
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <div className="empty-state__icon" aria-hidden="true">📋</div>
-              <h3>Scheme Information Coming Soon</h3>
-              <p>
-                Detailed information about the official IMA Kerala and IMA national schemes
-                available to IMA Parippally members will be published here once verified
-                details are provided.
-              </p>
-              <p style={{ marginTop: '12px', color: 'var(--gray-mid)', fontSize: '0.875rem' }}>
-                For current scheme information, please contact IMA Parippally directly.
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Enquiry */}
-      <section className="section section--green-bg schemes-enquiry">
-        <div className="container">
-          <div className="schemes-enquiry__inner reveal">
+          <div className="schemes-enquiry">
             <div>
-              <h2 className="schemes-enquiry__heading">Enquire About IMA Schemes</h2>
-              <p className="schemes-enquiry__text">
-                For accurate and up-to-date information about membership schemes and benefits,
-                contact IMA Parippally or refer to the official IMA India / IMA Kerala resources.
+              <h2 className="schemes-enquiry__heading">Need Help Enrolling in an IMA Scheme?</h2>
+              <p className="schemes-enquiry__desc">
+                IMA Parippally members can reach out to the branch office for guidance on scheme enrolment, documents, or state coordination.
               </p>
             </div>
             <div className="schemes-enquiry__actions">
-              <a href="tel:+918281980653" className="btn btn-primary btn-lg">
-                Call IMA Parippally
-              </a>
-              <Link to="/contact" className="btn btn-secondary btn-lg">
-                Contact Us
+              <Link to="/contact" className="btn btn-primary">
+                Contact IMA Parippally
               </Link>
+              <a
+                href={siteConfig.keralaState.schemesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                Open IMA Kerala Portal ↗
+              </a>
             </div>
           </div>
         </div>
       </section>
 
+      <SchemeModal scheme={selectedScheme} onClose={() => setSelectedScheme(null)} />
     </main>
   );
 }

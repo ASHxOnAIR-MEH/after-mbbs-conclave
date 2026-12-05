@@ -199,6 +199,115 @@
   }
 }
 
+/* Anonymous WhatsApp Banner */
+.footer__anon-banner {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(247, 245, 239, 0.14);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.footer__anon-info,
+.footer__anon-form {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer__anon-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold, #d9b465);
+  background: rgba(217, 180, 101, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.footer__anon-title {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: var(--ivory);
+}
+
+.footer__anon-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(247, 245, 239, 0.78);
+}
+
+.footer__anon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__anon-input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 245, 239, 0.22);
+  background: rgba(12, 34, 30, 0.55);
+  color: #ffffff;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  min-height: 54px;
+}
+
+.footer__anon-input::placeholder {
+  color: rgba(247, 245, 239, 0.5);
+}
+
+.footer__anon-btn {
+  align-self: flex-start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer__legal-links a {
+  font-size: 0.8rem;
+  color: rgba(247, 245, 239, 0.65);
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.footer__legal-links a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer__anon-banner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px;
+  }
+
+  .footer__anon-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 640px) {
   .footer__grid {
     grid-template-columns: 1fr;

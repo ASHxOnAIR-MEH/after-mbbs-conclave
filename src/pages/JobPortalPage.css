@@ -1,0 +1,135 @@
+/* ── Job Portal Page ─────────────────────────────────────── */
+
+.job-portal-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.job-hero-card {
+  background: var(--white);
+  border: 1.5px solid #c9e2d8;
+  border-radius: var(--r-2xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.job-hero-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--green-bg);
+  color: var(--green-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.job-hero-card__desc {
+  margin-top: var(--space-md);
+  font-size: 0.96rem;
+  color: var(--gray-dark);
+  line-height: 1.75;
+  margin-bottom: var(--space-xl);
+}
+
+.job-hero-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.job-side-card {
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--r-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.job-side-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--charcoal);
+  margin: 6px 0 8px;
+}
+
+.job-side-card > p {
+  font-size: 0.88rem;
+  color: var(--gray-dark);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.job-side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.job-side-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: #f5f9f7;
+  border: 1px solid #d4e6de;
+  text-decoration: none;
+  color: var(--charcoal);
+  transition: border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.job-side-link:hover {
+  border-color: var(--green-mid);
+  transform: translateY(-2px);
+}
+
+.job-side-link > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.job-side-link__tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green-mid);
+}
+
+.job-side-link strong {
+  font-size: 0.95rem;
+  color: var(--green-deep);
+}
+
+.job-side-link span:last-child {
+  font-size: 0.8rem;
+  color: var(--gray-dark);
+}
+
+@media (max-width: 960px) {
+  .job-portal-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .job-hero-card {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .job-hero-card__actions {
+    flex-direction: column;
+  }
+
+  .job-hero-card__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
